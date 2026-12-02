@@ -1,9 +1,11 @@
 #include <iostream>
-
 #include "../include/third_party/httplib.h"
 #include "../include/third_party/json.hpp"
-
 #include "../include/Database.h"
+#ifdef _WIN32
+#include <windows.h>
+#include <shellapi.h>
+#endif
 
 using json = nlohmann::json;
 
@@ -204,6 +206,17 @@ int main()
 
     std::cout << "Server successfully bound to port 8080" << std::endl;
     std::cout << "Open: http://127.0.0.1:8080/api/test" << std::endl;
+
+#ifdef _WIN32
+    ShellExecuteA(
+        nullptr,
+        "open",
+        "http://127.0.0.1:8080/",
+        nullptr,
+        nullptr,
+        SW_SHOWNORMAL
+    );
+#endif
 
     server.listen_after_bind();
 
